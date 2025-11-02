@@ -1,17 +1,9 @@
-use axum::{
-    Router,
-    routing::get
-};
+use hello_world::run;
 
 #[tokio::main]
 async fn main() {
     // build our application with a single route
-    let app = Router::new()
-        .route("/", get(|| async { "Hello, World!" }));
-
-    // run it with hyper on localhost:3000
-    axum::Server::bind(&"0.0.0.0:3001".parse().unwrap())
-        .serve(app.into_make_service())
-        .await
-        .unwrap();
+    //let app = Router::new()
+    //    .route("/", get(|| async { "Hello, World!" }));
+    run().await
 }
